@@ -16,7 +16,7 @@ window.VIP_CONFIG = {
     // --- URLs do Mini App ---
     // DEPOIS DO DEPLOY: substitua pela URL real do GitHub Pages
     // Ex: 'https://seuusuario.github.io/bot-vip-miniapp/'
-    MINI_APP_URL: 'https://SEU_USUARIO.github.io/SEU_REPO/',
+    MINI_APP_URL: 'https://comtamega1pack-afk.github.io/Dawload-/',
 
     // --- Configurações de UI ---
     ITEMS_PER_PAGE: 50, // Arquivos por página (paginação infinita)
