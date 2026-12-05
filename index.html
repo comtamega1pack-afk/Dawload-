@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot VIP - Galeria de Tópicos</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <script src="config.js"></script>
+    <style>
+        .file-card { transition: all 0.2s ease; }
+        .file-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.15); }
+        .file-card.selected { border-color: #0088cc; background-color: rgba(0, 136, 204, 0.1); }
+        .topic-btn { transition: all 0.2s ease; }
+        .topic-btn.active { background-color: #0088cc; color: white; }
+        .topic-btn.active:hover { background-color: #006699; }
+        @media (prefers-color-scheme: dark) {
+            .file-card.selected { background-color: rgba(0, 136, 204, 0.2); }
+        }
+        .progress-bar { height: 3px; background: #e0e0e0; border-radius: 2px; overflow: hidden; }
+        .progress-bar .fill { height: 100%; background: #0088cc; width: 0%; transition: width 0.1s; }
+        .downloading-overlay { position: fixed; inset: 0; background: rgba(0,0,0,0.7); z-index: 100; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; color: white; }
+        .downloading-overlay.hidden { display: none; }
+    </style>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen">
+    <div id="tg-app" class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-white dark:bg-gray-800 shadow-sm sticky top-0 z-10">
+            <div class="max-w-4xl mx-auto px-4 py-3 flex items-center justify-between">
+                <h1 class="text-xl font-bold text-gray-900 dark:text-white flex items-center gap-2">
+                    <i class="fas fa-crown text-yellow-500"></i>
+                    Bot VIP
+                </h1>
+                <div class="flex items-center gap-2">
+                    <span id="user-info" class="text-sm text-gray-600 dark:text-gray-400 hidden"></span>
+                    <button onclick="Telegram.WebApp.close()" class="p-2 text-gray-500 hover:text-gray-700 dark:text-gray-400 dark:hover:text-gray-200" aria-label="Fechar">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-1 max-w-4xl mx-auto w-full px-4 py-4">
+            <!-- Loading State -->
+            <div id="loading-state" class="text-center py-12">
+                <div class="inline-block animate-spin rounded-full h-10 w-10 border-3 border-blue-600 border-t-transparent"></div>
+                <p class="mt-4 text-gray-600 dark:text-gray-400">Carregando...</p>
+            </div>
+
+            <!-- Error State -->
+            <div id="error-state" class="hidden text-center py-12">
+                <i class="fas fa-exclamation-triangle text-6xl text-red-500 mb-4"></i>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2" id="error-title">Erro</h3>
+                <p class="text-gray-500 dark:text-gray-400" id="error-message"></p>
+                <button onclick="location.reload()" class="mt-4 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700">Tentar Novamente</button>
+            </div>
+
+            <!-- Not Connected State -->
+            <div id="not-connected-state" class="hidden text-center py-12">
+                <div class="w-20 h-20 mx-auto mb-6 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
+                    <i class="fas fa-lock text-3xl text-blue-600 dark:text-blue-400"></i>
+                </div>
+                <h3 class="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-2">Conta não conectada</h3>
+                <p class="text-blue-800 dark:text-blue-200 text-sm mb-6 max-w-xs mx-auto">
+                    Para acessar a galeria e baixar arquivos, você precisa conectar sua conta do Telegram.
+                </p>
+                <button id="connect-btn" class="w-full max-w-xs mx-auto bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors flex items-center justify-center gap-2">
+                    <i class="fab fa-telegram"></i>
+                    Conectar no Telegram
+                </button>
+                <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
+                    Ou use o comando <code class="bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 rounded">/vip</code> no bot
+                </p>
+            </div>
+
+            <!-- App Content -->
+            <div id="app-content" class="hidden">
+                <!-- Topics Tabs -->
+                <div class="mb-4">
+                    <div class="flex flex-wrap gap-2" id="topics-tabs" role="tablist" aria-label="Tópicos">
+                        <!-- Topics injected here -->
+                    </div>
+                </div>
+
+                <!-- Files Section -->
+                <div id="files-section">
+                    <!-- Topic Header + Files Grid injected here -->
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-white dark:bg-gray-800 border-t border-gray-200 dark:border-gray-700 px-4 py-3">
+            <div class="max-w-4xl mx-auto text-center text-sm text-gray-500 dark:text-gray-400">
+                Bot VIP - Gerenciador de Conteúdo de Tópicos
+            </div>
+        </footer>
+    </div>
+
+    <!-- Download Progress Overlay -->
+    <div id="download-overlay" class="downloading-overlay hidden">
+        <div class="bg-white dark:bg-gray-800 rounded-xl p-6 w-full max-w-md text-center">
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <i class="fas fa-download text-3xl text-blue-600"></i>
+                <h3 class="text-xl font-semibold text-gray-900 dark:text-white">Baixando arquivos</h3>
+            </div>
+            <div class="space-y-3" id="download-progress-list">
+                <!-- Progress items injected here -->
+            </div>
+            <div class="mt-4 text-sm text-gray-500 dark:text-gray-400" id="download-summary"></div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

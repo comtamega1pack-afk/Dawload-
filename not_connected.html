@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bot VIP - Conectar Conta</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+</head>
+<body class="bg-gray-50 dark:bg-gray-900 min-h-screen flex items-center justify-center p-4">
+    <div class="max-w-md w-full">
+        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 text-center">
+            <div class="w-20 h-20 mx-auto mb-6 bg-blue-100 dark:bg-blue-900/30 rounded-full flex items-center justify-center">
+                <i class="fas fa-crown text-3xl text-blue-600 dark:text-blue-400"></i>
+            </div>
+
+            <h1 class="text-2xl font-bold text-gray-900 dark:text-white mb-2">Bot VIP</h1>
+            <p class="text-gray-600 dark:text-gray-400 mb-6">Gerenciador de Conteúdo de Tópicos</p>
+
+            <div class="bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 rounded-xl p-5 mb-6">
+                <i class="fas fa-lock text-blue-600 dark:text-blue-400 text-2xl mb-3"></i>
+                <h3 class="text-lg font-semibold text-blue-900 dark:text-blue-100 mb-2">Conta não conectada</h3>
+                <p class="text-blue-800 dark:text-blue-200 text-sm">
+                    Para acessar a galeria e baixar arquivos, você precisa conectar sua conta do Telegram.
+                </p>
+            </div>
+
+            <button
+                id="connect-btn"
+                class="w-full bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-xl transition-colors flex items-center justify-center gap-2"
+            >
+                <i class="fab fa-telegram"></i>
+                Conectar no Telegram
+            </button>
+
+            <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
+                Ou use o comando <code class="bg-gray-100 dark:bg-gray-700 px-1.5 py-0.5 rounded">/vip</code> no bot
+            </p>
+        </div>
+
+        <div class="mt-6 text-center text-sm text-gray-500 dark:text-gray-400">
+            <p>Powered by <span class="font-medium">Bot VIP</span></p>
+        </div>
+    </div>
+
+    <script>
+        const tg = window.Telegram.WebApp;
+        tg.expand();
+        tg.ready();
+
+        const botUsername = 'Viparaiso637_bot'; // Configure isso
+
+        document.getElementById('connect-btn').addEventListener('click', () => {
+            window.location.href = `https://t.me/${botUsername}?start=vip`;
+        });
+    </script>
+</body>
+</html>
