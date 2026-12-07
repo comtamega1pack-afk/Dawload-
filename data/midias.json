@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "updated_at": "2026-12-07T05:07:50.957452+00:00",
+  "total": 2,
+  "items": [
+    {
+      "media_type": "photo",
+      "file_id": "AgACAgEAAyEFAAMBBWnBRwADImsUioj-e_Becnznvt6MmDUXWECgAAIVDWsbP2mJRBJYy-PqHTj4AQADAgADeQADPQQ",
+      "file_unique_id": "AQADFQ1rGz9piUR-",
+      "file_name": null,
+      "mime_type": "image/jpeg",
+      "file_size": null,
+      "width": 996,
+      "height": 1280,
+      "duration_seconds": null,
+      "chat_id": -1004385784135,
+      "chat_title": "Hentai galeria",
+      "message_id": 66,
+      "date": "2026-12-07T05:07:43+00:00",
+      "caption": "",
+      "sender_id": 8983146256,
+      "sender_name": "Mikael Solza",
+      "media_group_id": null,
+      "telegram_message_link": null,
+      "file_access_note": "file_id exige acesso por um bot; não é uma URL pública."
+    },
+    {
+      "media_type": "photo",
+      "file_id": "AgACAgEAAyEFAAMBBWnBRwADI2sUiojSJRM-RKnZOmbqyFCaXZcaAAL4DGsby6yZRG44_eXsm50YAQADAgADeQADPQQ",
+      "file_unique_id": "AQAD-AxrG8usmUR-",
+      "file_name": null,
+      "mime_type": "image/jpeg",
+      "file_size": null,
+      "width": 1072,
+      "height": 1280,
+      "duration_seconds": null,
+      "chat_id": -1004385784135,
+      "chat_title": "Hentai galeria",
+      "message_id": 67,
+      "date": "2026-12-07T05:07:43+00:00",
+      "caption": "",
+      "sender_id": 8983146256,
+      "sender_name": "Mikael Solza",
+      "media_group_id": null,
+      "telegram_message_link": null,
+      "file_access_note": "file_id exige acesso por um bot; não é uma URL pública."
+    }
+  ]
+}
